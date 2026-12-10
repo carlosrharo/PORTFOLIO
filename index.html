@@ -22,7 +22,7 @@ button{ font:inherit; color:inherit; background:none; border:0; padding:0; curso
 a:focus-visible,button:focus-visible,.stage:focus-visible{ outline:2px solid var(--ink); outline-offset:4px; }
 [hidden]{ display:none!important; }
 
-header{ display:flex; justify-content:space-between; align-items:baseline; padding:28px 32px 0; }
+header{ display:flex; justify-content:flex-start; gap:9px; align-items:baseline; padding:28px 32px 0; }
 .name{ font-weight:500; text-transform:uppercase; }
 
 nav{ display:flex; gap:9px; align-items:baseline; }
@@ -43,12 +43,12 @@ main{ padding:24px 32px 100px; }
 .thumb img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
 
 /* projects */
-.sub{ display:flex; gap:9px; margin-bottom:4px; }
-.filters{ display:flex; gap:9px; margin-bottom:40px; min-height:24px; }
+.sub{ display:flex; gap:9px; margin-top:-24px; margin-bottom:28px; }
+.filters{ display:flex; gap:9px; margin-bottom:6px; min-height:24px; }
 .filters button{ font-size:12px; }
-.grid{ display:grid; gap:36px 12px; }
+.grid{ display:grid; gap:6px; }
 .wide{ grid-template-columns:repeat(4,1fr); }
-.tall{ grid-template-columns:repeat(4,1fr); gap:36px 12px; }
+.tall{ grid-template-columns:repeat(4,1fr); gap:6px; }
 .thumb{ position:relative; overflow:hidden; background:linear-gradient(135deg,var(--tile),var(--tile2)); display:flex; align-items:center; justify-content:center; color:var(--muted); }
 .wide .thumb{ aspect-ratio:16/9; }
 .tall .thumb{ aspect-ratio:4/5; }
@@ -95,10 +95,10 @@ main{ padding:24px 32px 100px; }
   header{ padding:20px 16px 0; flex-direction:column; gap:6px; }
   nav{ gap:9px; flex-wrap:wrap; }
   main{ padding:6px 16px 80px; }
-  .sub{ gap:9px; }
-  .filters{ gap:9px; flex-wrap:wrap; margin-bottom:28px; }
-  .wide{ grid-template-columns:1fr; gap:40px 12px; }
-  .tall{ grid-template-columns:1fr; gap:40px 12px; }
+  .sub{ gap:9px; margin-top:0; margin-bottom:4px; }
+  .filters{ gap:9px; flex-wrap:wrap; margin-bottom:6px; }
+  .wide{ grid-template-columns:1fr; gap:6px; }
+  .tall{ grid-template-columns:1fr; gap:6px; }
   .info{ grid-template-columns:1fr; gap:40px; }
   .info > div:first-child{ display:contents; }
   .info h1{ order:1; margin:0 0 -26px; }
@@ -115,7 +115,7 @@ main{ padding:24px 32px 100px; }
   <a class="name" href="#home">Carlos R. Haro</a>
   <nav aria-label="Main">
     <a href="#projects" data-v="projects" data-t="projects">Work</a>
-    <a href="#contact" data-v="contact" data-t="contact">Contact</a>
+    <a href="#contact" data-v="contact" data-t="contact">About</a>
     <span class="lang" role="group" aria-label="Language">
       <button type="button" data-l="en" aria-pressed="true">EN</button>
       <button type="button" data-l="ca" aria-pressed="false">CA</button>
@@ -171,7 +171,7 @@ main{ padding:24px 32px 100px; }
 <script>
 (function(){
   var T = {
-    en:{projects:"Work",info:"Info",contact:"Contact",film:"Film",photography:"Photography",editor:"Editor",
+    en:{projects:"Work",info:"Info",contact:"About",film:"Film",photography:"Photography",editor:"Editor",
         all:"All",commercial:"Commercial",fiction:"Fiction",doc:"Documentary",
         title:"Project title",series:"Series title",client:"Client",prod:"Production company",personal:"Personal work",
         media:"Video or image",frame:"Frame",back:"Back to work",
@@ -182,7 +182,7 @@ main{ padding:24px 32px 100px; }
         prev:"Previous",next:"Next",screener:"Ask for a screener",pic:"Photo",vimeo:"Vimeo preview",festivals:"Festival selections",fest:"Festival name, official selection",person:"Name",prodName:"Company name",tvseries:"TV Series",short:"Short-film",feature:"Feature film",personalP:"Personal project",upcoming:"Upcoming",
         cProd:"Production company",cDir:"Directed by",cProdBy:"Produced by",cStar:"Starring",cDop:"Cinematographer",
         bio1:"Film director and part-time editor working across commercials, fiction, and documentary. Driven by curious, powerful imagery and strong narrative, I craft stories for both brand and scripted worlds. Selected clients and collaborators include LaManso, Pepsi, Jägermeister (via Gallery Studios), alongside actors such as Pol López, Albert Pla, Iván Morales, Albert Salazar, and Anna Ycobalzeta."},
-    ca:{projects:"Treball",info:"Info",contact:"Contacte",film:"Cinema",photography:"Fotografia",editor:"Editor",
+    ca:{projects:"Treball",info:"Info",contact:"Sobre mi",film:"Cinema",photography:"Fotografia",editor:"Editor",
         all:"Tot",commercial:"Publicitat",fiction:"Ficció",doc:"Documental",
         title:"Títol del projecte",series:"Títol de la sèrie",client:"Client",prod:"Productora",personal:"Treball personal",
         media:"Vídeo o imatge",frame:"Fotograma",back:"Tornar al treball",
@@ -598,8 +598,17 @@ main{ padding:24px 32px 100px; }
   document.querySelectorAll(".lang button").forEach(function(b){
     b.onclick = function(){ lang = b.dataset.l; try{ localStorage.setItem("lang", lang); }catch(e){} render(); };
   });
+  function alignSub(){
+    var w = document.querySelector('nav a[data-v="projects"]'), m = document.querySelector("main");
+    if(!w || !m) return;
+    var off = w.getBoundingClientRect().left - (m.getBoundingClientRect().left + parseFloat(getComputedStyle(m).paddingLeft));
+    document.querySelector(".sub").style.marginLeft = Math.max(0, Math.round(off)) + "px";
+  }
+  window.addEventListener("resize", alignSub);
+  window.addEventListener("load", alignSub);
+  if(document.fonts && document.fonts.ready) document.fonts.ready.then(alignSub);
   window.addEventListener("hashchange", route);
-  render(); route();
+  render(); route(); alignSub();
 })();
 </script>
 </body>
