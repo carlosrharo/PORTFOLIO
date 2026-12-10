@@ -47,8 +47,8 @@ main{ padding:24px 32px 100px; }
 .filters{ display:flex; gap:14px; margin-bottom:40px; min-height:24px; }
 .filters button{ font-size:12px; }
 .grid{ display:grid; gap:36px 12px; }
-.wide{ grid-template-columns:repeat(3,1fr); }
-.tall{ grid-template-columns:repeat(3,1fr); gap:36px 12px; }
+.wide{ grid-template-columns:repeat(4,1fr); }
+.tall{ grid-template-columns:repeat(4,1fr); gap:36px 12px; }
 .thumb{ position:relative; overflow:hidden; background:linear-gradient(135deg,var(--tile),var(--tile2)); display:flex; align-items:center; justify-content:center; color:var(--muted); }
 .wide .thumb{ aspect-ratio:16/9; }
 .tall .thumb{ aspect-ratio:4/5; }
@@ -95,8 +95,8 @@ main{ padding:24px 32px 100px; }
   main{ padding:56px 16px 80px; }
   .sub{ gap:18px; }
   .filters{ gap:20px; flex-wrap:wrap; margin-bottom:64px; }
-  .wide{ grid-template-columns:1fr 1fr; gap:40px 12px; }
-  .tall{ grid-template-columns:1fr 1fr; gap:40px 12px; }
+  .wide{ grid-template-columns:1fr; gap:40px 12px; }
+  .tall{ grid-template-columns:1fr; gap:40px 12px; }
   .info{ grid-template-columns:1fr; gap:40px; }
 }
 
@@ -220,7 +220,7 @@ main{ padding:24px 32px 100px; }
   var VIMEO = {"film-8":"1224850134","film-9":"1166362894","film-10":"1171072702"}; // example: VIMEO["film-1"] = "123456789" (the Vimeo video number)
 
   /* Real content. Images: img/<slug>/00.jpg is the cover (same ratio for all), 01.jpg, 02.jpg... keep the project's own ratio. */
-  var HOME_IMGS = ["img/home/00.jpg","img/home/01.jpg","img/home/02.jpg","img/home/03.jpg","img/home/04.jpg","img/home/05.jpg","img/home/06.jpg","img/home/07.jpg","img/home/08.jpg","img/home/09.jpg","img/home/10.jpg","img/home/11.jpg"];
+  var HOME_IMGS = ["img/home/00.jpg","img/home/01.jpg","img/home/02.jpg","img/home/03.jpg","img/home/04.jpg","img/home/05.jpg","img/home/06.jpg","img/home/07.jpg","img/home/08.jpg","img/home/09.jpg","img/home/10.jpg","img/home/11.jpg","img/home/12.jpg","img/home/13.jpg","img/home/14.jpg","img/home/15.jpg","img/home/16.jpg","img/home/17.jpg","img/home/18.jpg"];
   var DETAIL = {
     "film-1": {
       slug:"el-principi-d-arquimedes", frames:10, ratio:1792/1080,
@@ -385,6 +385,10 @@ main{ padding:24px 32px 100px; }
   };
   /* Only projects with real content are listed (those with a DETAIL entry). Empty sections hide their menu button. */
   DATA = DATA.filter(function(r){ return !!DETAIL[r[0]]; });
+  /* Display order of the listed projects (ids not listed keep their original order after these) */
+  var ORDER = ["film-2","film-1","film-3","film-6","film-8","film-9","film-4","film-10","film-5","film-7"];
+  DATA = DATA.map(function(r,i){ var k = ORDER.indexOf(r[0]); return [k<0 ? 1000+i : k, r]; })
+    .sort(function(a,b){ return a[0]-b[0]; }).map(function(x){ return x[1]; });
   document.querySelectorAll(".sub button").forEach(function(b){
     if(!DATA.some(function(r){ return r[1]===b.dataset.s; })) b.style.display = "none";
   });
