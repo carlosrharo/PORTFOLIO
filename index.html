@@ -179,8 +179,8 @@ main{ padding:24px 32px 100px; }
         rFilm:"Director",rEditor:"Editor",rPhoto:"Photographer",
         desc:"Placeholder text: a short description of the project goes here.",
         pause:"Pause slideshow",play:"Play slideshow",
-        prev:"Previous",next:"Next",screener:"Ask for a screener",pic:"Photo",vimeo:"Vimeo preview",festivals:"Festival selections",fest:"Festival name, official selection",person:"Name",prodName:"Company name",tvseries:"TV Series",short:"Short-film",feature:"Feature film",personalP:"Personal project",upcoming:"Upcoming",
-        cProd:"Production company",cDir:"Directed by",cProdBy:"Produced by",cStar:"Starring",cDop:"Cinematographer",
+        prev:"Previous",next:"Next",screener:"Ask for a screener",watchIG:"Watch on Instagram",cFilm:"Filmmaker",pic:"Photo",vimeo:"Vimeo preview",festivals:"Festival selections",fest:"Festival name, official selection",person:"Name",prodName:"Company name",tvseries:"TV Series",short:"Short-film",feature:"Feature film",personalP:"Personal project",upcoming:"Upcoming",
+        cProd:"Production company",cDir:"Directed by",cEdit:"Edited by",cProdBy:"Produced by",cStar:"Starring",cDop:"Cinematographer",
         bio1:"Film director and part-time editor working across commercials, fiction, and documentary. Driven by curious, powerful imagery and strong narrative, I craft stories for both brand and scripted worlds. Selected clients and collaborators include LaManso, Pepsi, Jägermeister (via Gallery Studios), alongside actors such as Pol López, Albert Pla, Iván Morales, Albert Salazar, and Anna Ycobalzeta."},
     ca:{projects:"Treball",info:"Info",contact:"Sobre mi",film:"Cinema",photography:"Fotografia",editor:"Editor",
         all:"Tot",commercial:"Publicitat",fiction:"Ficció",doc:"Documental",
@@ -190,8 +190,8 @@ main{ padding:24px 32px 100px; }
         rFilm:"Director",rEditor:"Editor",rPhoto:"Fotògraf",
         desc:"Text provisional: aquí anirà una breu descripció del projecte.",
         pause:"Pausar la presentació",play:"Reproduir la presentació",
-        prev:"Anterior",next:"Següent",screener:"Demana un screener",pic:"Foto",vimeo:"Previsualització de Vimeo",festivals:"Seleccions en festivals",fest:"Nom del festival, selecció oficial",person:"Nom",prodName:"Nom de la productora",tvseries:"Sèrie de TV",short:"Curtmetratge",feature:"Llargmetratge",personalP:"Projecte personal",upcoming:"Properament",
-        cProd:"Productora",cDir:"Dirigida per",cProdBy:"Produïda per",cStar:"Protagonitzada per",cDop:"Direcció de fotografia",
+        prev:"Anterior",next:"Següent",screener:"Demana un screener",watchIG:"Mira-ho a Instagram",cFilm:"Filmmaker",pic:"Foto",vimeo:"Previsualització de Vimeo",festivals:"Seleccions en festivals",fest:"Nom del festival, selecció oficial",person:"Nom",prodName:"Nom de la productora",tvseries:"Sèrie de TV",short:"Curtmetratge",feature:"Llargmetratge",personalP:"Projecte personal",upcoming:"Properament",
+        cProd:"Productora",cDir:"Dirigida per",cEdit:"Muntatge",cProdBy:"Produïda per",cStar:"Protagonitzada per",cDop:"Direcció de fotografia",
         bio1:"Director de cinema i muntador a temps parcial que treballa en publicitat, ficció i documental. Mogut per imatges curioses i potents i per una narrativa sòlida, creo històries tant per a marques com per a mons de ficció. Entre els clients i col·laboradors hi ha LaManso, Pepsi i Jägermeister (via Gallery Studios), així com actors com Pol López, Albert Pla, Iván Morales, Albert Salazar i Anna Ycobalzeta."}
   };
   var lang = "en";
@@ -213,9 +213,9 @@ main{ padding:24px 32px 100px; }
     ["editor-1","editor","fiction","ESCAC Films","prod","","Una gestió residual","short"],
     ["editor-2","editor","fiction","ESCAC Films","prod","","L’última quinta","short"],
     ["editor-3","editor","fiction","ESCAC Films","prod","","Dissecció d’una incoherència en crisi","short"],
-    ["editor-4","editor","doc","La Parcela SL, Treze","prod","","The curling underdogs","feature"],
-    ["editor-5","editor","commercial","Gallery Studios","client","","Pepsi X LaManso","commercial"],
-    ["editor-6","editor","commercial","Gallery Studios","client","","Jägermeister Merch 2027","commercial"],
+    ["editor-4","editor","doc","LaParcela SL, Treze","prod","","The curling underdogs","feature"],
+    ["editor-5","editor","commercial","Gallery","client","","Pepsi X LaManso","commercial"],
+    ["editor-6","editor","commercial","Gallery","client","","Jägermeister Merch 2027","commercial"],
     ["photography-1","photography","","Joana March Malagrida","client","July 2025","De l’amor i de la mar",""],
     ["photography-2","photography","","Personal project","client","November 2025","Tros (Behind scenes)",""],
     ["photography-3","photography","","Personal project","client","Summer, 2023","Italy, 2023",""],
@@ -225,6 +225,7 @@ main{ padding:24px 32px 100px; }
   ];
   function byId(id){ var r = null; DATA.forEach(function(x){ if(x[0]===id) r = x; }); return r; }
   function who(it){ var w = it[3]; return w==="Personal work" ? t("personal") : w==="Personal project" ? t("personalP") : w; }
+  var INSTA = {"editor-6":"https://www.instagram.com/reels/De_1_kiISll/","editor-5":"https://www.instagram.com/p/DbBUjNnoLNj/"};
   var VIMEO = {"film-8":"1224850134","film-9":"1166362894","film-10":"1171072702"}; // example: VIMEO["film-1"] = "123456789" (the Vimeo video number)
 
   /* Real content. Images: img/<slug>/00.jpg is the cover (same ratio for all), 01.jpg, 02.jpg... keep the project's own ratio. */
@@ -378,6 +379,53 @@ main{ padding:24px 32px 100px; }
       producedBy:"Antic",
       year:"2025"
     },
+    "editor-1": {
+      slug:"una-gestio-residual", frames:5, ratio:16/9,
+      desc:{ en:"A garbage bag triggers a couple\u2019s argument in which contemporary rhetoric and assertiveness are pushed to an unsustainable extreme.", ca:"" },
+      dir:"Nausica Serra", editedBy:"Carlos R. Haro", producedBy:"ESCAC Films", year:"2027",
+      status:"Now in post-production"
+    },
+    "editor-2": {
+      slug:"l-ultima-quinta", frames:8, ratio:1600/866,
+      desc:{ en:"Esteve, a 14-year-old boy, is called up and taken by force to fight in the Republican ranks defending Barcelona when the war is practically lost.", ca:"" },
+      dir:"Pol Arazuri", editedBy:"Carlos R. Haro", producedBy:"ESCAC Films", year:"2027",
+      status:"Now in post-production"
+    },
+    "editor-3": {
+      slug:"disseccio-d-una-incoherencia-en-crisi", frames:10, ratio:1532/1152,
+      desc:{ en:"\u201cDissecci\u00f3 d\u2019una incoher\u00e8ncia en crisi\u201d is a kind of essay on envy and the inability to assume the superiority of others. An apparently banal and elementary conflict that arises between three girls ends up being transferred in the same way between their three parents, who treat it as absurd and banal, showing their hypocrisy.", ca:"" },
+      dir:"Nausica Serra", editedBy:"Carlos R. Haro", producedBy:"ESCAC Films", year:"2025",
+      festivals:[
+        "Premiered at the 59th Karlovy Vary International Film Festival \u2014 Official Selection",
+        "Nominated for the XIX Premis Gaud\u00ed",
+        "Festival de Cine Europeo de Sevilla 2025",
+        "D\u2019A Film Festival",
+        "Festival Internacional de Cine de Huesca",
+        "Aguilar del Campo"
+      ]
+    },
+    "editor-5": {
+      slug:"pepsi-x-lamanso", frames:1, ratio:1815/1021, client:"LaManso X Pepsi",
+      desc:{ en:"Aftermovie for LaManso and Pepsi of the event organized by Gallery for the presentation of the collection of rings designed by LaManso, inspired by Pepsi\u2019s new flavours.", ca:"" },
+      filmmaker:"Carlos R. Haro", producedBy:"Gallery", year:"2026"
+    },
+    "editor-6": {
+      slug:"jagermeister-merch", frames:1, ratio:1830/1029, client:"J\u00e4germeister",
+      desc:{ en:"Aftermovie for J\u00e4germeister of the event organized by Gallery for the presentation of the J\u00e4germeister merch designed by Max Villa.", ca:"" },
+      filmmaker:"Carlos R. Haro", producedBy:"Gallery", year:"2026"
+    },
+    "editor-4": {
+      slug:"the-curling-underdogs", frames:6, ratio:4/3,
+      desc:{
+        en:"Tucked away in the hills overlooking Barcelona lies one of the oldest curling clubs in the world. Yet despite its four-hundred-year history, the team has never played a single match. The local reservoir has never frozen, and generation after generation of members have been forced to keep alive a sport they have never truly been able to practice. Everything changes when a radio crew from Boston stumbles upon their annual ceremony and shares their extraordinary story with the world. Soon after, a professional curling club from Canada reaches out with an invitation that seems impossible to believe: come to Canada and play your very first game.",
+        ca:""
+      },
+      dir:"Antoni G. Gilabert",
+      editedBy:"Carlos R. Haro",
+      producedBy:"LaParcela SL, Treze",
+      year:"2027",
+      status:"Now in post-production"
+    },
     "film-2": {
       slug:"tros", frames:10, ratio:1.5,
       desc:{
@@ -394,7 +442,7 @@ main{ padding:24px 32px 100px; }
   /* Only projects with real content are listed (those with a DETAIL entry). Empty sections hide their menu button. */
   DATA = DATA.filter(function(r){ return !!DETAIL[r[0]]; });
   /* Display order of the listed projects (ids not listed keep their original order after these) */
-  var ORDER = ["film-2","film-1","film-3","film-6","film-8","film-9","film-4","film-10","film-5","film-7"];
+  var ORDER = ["film-2","film-1","film-3","film-6","film-8","film-9","film-4","film-10","film-5","film-7","editor-4","editor-1","editor-2","editor-3","editor-6","editor-5"];
   DATA = DATA.map(function(r,i){ var k = ORDER.indexOf(r[0]); return [k<0 ? 1000+i : k, r]; })
     .sort(function(a,b){ return a[0]-b[0]; }).map(function(x){ return x[1]; });
   document.querySelectorAll(".sub button").forEach(function(b){
@@ -455,8 +503,8 @@ main{ padding:24px 32px 100px; }
       var f = document.createElement("iframe"); f.src = "https://player.vimeo.com/video/"+VIMEO[id];
       f.allow = "fullscreen; picture-in-picture"; f.title = byId(id)[6]; vw.appendChild(f);
     }
-    pst.hidden = hasV; $("pbar").hidden = hasV;
     var dd = DETAIL[id];
+    pst.hidden = hasV; $("pbar").hidden = hasV || (!!dd && dd.frames<=1);
     pst.innerHTML = ""; pst.className = "pstage" + (photo && !dd ? " port" : "");
     $("pbar").className = "pbar" + (photo && !dd ? " port" : "");
     pst.style.aspectRatio = ""; pst.style.width = ""; $("pbar").style.width = "";
@@ -475,7 +523,14 @@ main{ padding:24px 32px 100px; }
     pAuto = !photo && !hasV; pHover = false; pplay();
     var sl = $("slink");
     sl.hidden = photo || hasV;
-    sl.href = "mailto:ruizharocarlos@gmail.com?subject=" + encodeURIComponent("Screener request: " + byId(id)[6]);
+    if(INSTA[id]){
+      sl.setAttribute("data-t","watchIG"); sl.textContent = t("watchIG");
+      sl.href = INSTA[id]; sl.target = "_blank"; sl.rel = "noopener";
+    } else {
+      sl.setAttribute("data-t","screener"); sl.textContent = t("screener");
+      sl.removeAttribute("target"); sl.removeAttribute("rel");
+      sl.href = "mailto:ruizharocarlos@gmail.com?subject=" + encodeURIComponent("Screener request: " + byId(id)[6]);
+    }
   }
   pst.onclick = function(){ pmanual(pcur+1); };
   $("pnext").onclick = function(){ pmanual(pcur+1); };
@@ -531,15 +586,18 @@ main{ padding:24px 32px 100px; }
       rows = [["lClient", who(it)],["lYear", it[5]],["lRole", t(role)]];
     } else {
       if(c){
-        rows = [c.client ? ["lClient", c.client] : [""],["cDir", L(c.dir)],["cProdBy", L(c.producedBy)],["cStar", L(c.starring)],["cDop", L(c.dop)],["lType", t(it[7])],["lYear", c.year]]
+        rows = [c.client ? ["lClient", c.client] : [""],["cDir", L(c.dir)],["cFilm", L(c.filmmaker)],["cEdit", L(c.editedBy)],["cProdBy", L(c.producedBy)],["cStar", L(c.starring)],["cDop", L(c.dop)],["lType", t(it[7])],["lYear", c.year]]
           .filter(function(r){ return !!r[1]; });
       } else {
         rows = [it[4]==="prod" ? null : ["lClient", who(it)],["cDir", t("person")],["cProdBy", t("person")],["cStar", t("person")+", "+t("person")],["cDop", t("person")],["lType", t(it[7])],["lYear", it[5] || "20XX"]].filter(Boolean);
       }
     }
     var fest = $("d-fest"), fl = $("d-fest-list"); fl.innerHTML = "";
-    fest.hidden = !(it[2]==="fiction" || (c && c.festivals));
-    if(c && c.festivals){
+    fest.hidden = !(it[2]==="fiction" || (c && (c.festivals || c.status)));
+    fest.querySelector("h2").textContent = (c && c.status) ? c.status : t("festivals");
+    if(c && c.status){
+      /* project still in progress: show the status line instead of festival selections */
+    } else if(c && c.festivals){
       c.festivals.forEach(function(f){ var li = document.createElement("li"); li.textContent = T[lang][f] || f; fl.appendChild(li); });
     } else if(it[2]==="fiction"){
       [2026,2026,2025].forEach(function(y){ var li = document.createElement("li"); li.textContent = t("fest")+", "+y; fl.appendChild(li); });
