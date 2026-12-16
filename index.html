@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Minimal bilingual (English and Catalan) portfolio website prototype for a film director and editor. Home page with a small fast slideshow of film stills. Work page with three submenus (film, photography, editor) and filters for commercial, fiction and documentary. Clicking a project opens its own page with a Vimeo player when the film is online, otherwise a carousel of stills and an ask-for-a-screener email link (a carousel of photos for photography), full credits and, for fiction, festival selections. Contact page with a short presentation. Very spare black and white look on a plain white background with generous white space, set in a wide squarish sans-serif.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#ffffff; --ink:#111111; --muted:#9a9a96; --tile:#efefed; --tile2:#e4e4e1;
@@ -38,6 +38,16 @@ main{ padding:24px 32px 100px; }
 .stage{ position:relative; width:min(100%,440px); aspect-ratio:3/2; margin:0 auto; background:var(--tile); cursor:pointer; }
 .slide{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; color:var(--muted); opacity:0; }
 .slide.on{ opacity:1; }
+/* photography: thumbnail index shown after the last photo */
+.gal{ position:absolute; inset:0; display:flex; flex-wrap:wrap; align-content:flex-start; justify-content:flex-start; gap:6px; background:var(--bg); cursor:default; overflow-y:auto; z-index:2; }
+.gal img{ height:clamp(46px, 9vw, 90px); width:auto; object-fit:contain; cursor:pointer; transition:opacity .2s; }
+.gal img:hover{ opacity:.7; }
+/* while the contact sheet is open the carousel block shrinks to the thumbnails: no empty space */
+.pstage.photo{ background:var(--bg); }
+.pstage.galmode{ aspect-ratio:auto!important; background:none; cursor:default; }
+.pstage.galmode .slide{ display:none; }
+.pstage.galmode .gal{ position:static; overflow:visible; }
+.pctrl button[aria-pressed="true"]{ color:var(--ink); }
 .slide img{ width:100%; height:100%; object-fit:contain; display:block; }
 .stage .slide img{ object-fit:cover; }
 .thumb img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
@@ -48,7 +58,7 @@ main{ padding:24px 32px 100px; }
 .filters button{ font-size:12px; }
 .grid{ display:grid; gap:6px; }
 .wide{ grid-template-columns:repeat(4,1fr); }
-.tall{ grid-template-columns:repeat(4,1fr); gap:6px; }
+.tall{ grid-template-columns:repeat(9,1fr); gap:6px; }
 .thumb{ position:relative; overflow:hidden; background:linear-gradient(135deg,var(--tile),var(--tile2)); display:flex; align-items:center; justify-content:center; color:var(--muted); }
 .wide .thumb{ aspect-ratio:16/9; }
 .tall .thumb{ aspect-ratio:4/5; }
@@ -84,6 +94,13 @@ main{ padding:24px 32px 100px; }
 .meta dd::after{ content:""; display:block; margin-bottom:2px; }
 .meta dt{ color:var(--muted); }
 .meta dd{ margin:0; }
+/* photography page: bold title with the date (and client) right under it */
+.detail.photo .info h1{ font-weight:700; margin:0 0 2px; }
+.detail.photo #d-desc{ white-space:pre-line; line-height:1.3; }
+.detail.photo .meta{ display:none; }
+.detail.photo.cred .meta{ display:block; margin-top:0; }
+@media (max-width:820px){ .detail.photo.cred .info .meta{ margin-top:14px; } }
+.detail.photo .info{ row-gap:0; }
 
 /* text pages */
 .text{ max-width:460px; }
@@ -98,7 +115,7 @@ main{ padding:24px 32px 100px; }
   .sub{ gap:9px; margin-top:0; margin-bottom:4px; }
   .filters{ gap:9px; flex-wrap:wrap; margin-bottom:6px; }
   .wide{ grid-template-columns:1fr; gap:6px; }
-  .tall{ grid-template-columns:1fr; gap:6px; }
+  .tall{ grid-template-columns:repeat(2,1fr); gap:6px; }
   .info{ grid-template-columns:1fr; gap:40px; }
   .info > div:first-child{ display:contents; }
   .info h1{ order:1; margin:0 0 -26px; }
@@ -149,7 +166,7 @@ main{ padding:24px 32px 100px; }
     <div class="pstage" id="pstage"></div>
     <div class="pbar" id="pbar">
       <span id="pcount"></span>
-      <span class="pctrl"><button type="button" id="pprev" data-t="prev">Previous</button><button type="button" id="pnext" data-t="next">Next</button></span>
+      <span class="pctrl"><button type="button" id="pall" data-t="all2" aria-pressed="false" hidden>All</button><button type="button" id="pprev" data-t="prev">Previous</button><button type="button" id="pnext" data-t="next">Next</button></span>
     </div>
     <a class="vlink" id="slink" href="#" data-t="screener" hidden>Ask for a screener</a>
     <div class="info">
@@ -175,22 +192,22 @@ main{ padding:24px 32px 100px; }
         all:"All",commercial:"Commercial",fiction:"Fiction",doc:"Documentary",
         title:"Project title",series:"Series title",client:"Client",prod:"Production company",personal:"Personal work",
         media:"Video or image",frame:"Frame",back:"Back to work",
-        lClient:"Client",lYear:"Year",lRole:"Role",lType:"Type",
+        lClient:"Client",lYear:"Year",lDate:"Date",lRole:"Role",lType:"Type",
         rFilm:"Director",rEditor:"Editor",rPhoto:"Photographer",
         desc:"Placeholder text: a short description of the project goes here.",
         pause:"Pause slideshow",play:"Play slideshow",
-        prev:"Previous",next:"Next",screener:"Ask for a screener",watchIG:"Watch on Instagram",cFilm:"Filmmaker",pic:"Photo",vimeo:"Vimeo preview",festivals:"Festival selections",fest:"Festival name, official selection",person:"Name",prodName:"Company name",tvseries:"TV Series",short:"Short-film",feature:"Feature film",personalP:"Personal project",upcoming:"Upcoming",
+        prev:"Previous",next:"Next",screener:"Ask for a screener",print:"Ask for a print",allPh:"All photos",all2:"All",m_analog:"Analog",m_digital:"Digital",m_mixed:"Analog and digital",watchIG:"Watch on Instagram",cFilm:"Filmmaker",pic:"Photo",vimeo:"Vimeo preview",festivals:"Festival selections",fest:"Festival name, official selection",person:"Name",prodName:"Company name",tvseries:"TV Series",short:"Short-film",feature:"Feature film",personalP:"Personal project",upcoming:"Upcoming",
         cProd:"Production company",cDir:"Directed by",cEdit:"Edited by",cProdBy:"Produced by",cStar:"Starring",cDop:"Cinematographer",
         bio1:"Film director and part-time editor working across commercials, fiction, and documentary. Driven by curious, powerful imagery and strong narrative, I craft stories for both brand and scripted worlds. Selected clients and collaborators include LaManso, Pepsi, Jägermeister (via Gallery Studios), alongside actors such as Pol López, Albert Pla, Iván Morales, Albert Salazar, and Anna Ycobalzeta."},
     ca:{projects:"Treball",info:"Info",contact:"Sobre mi",film:"Cinema",photography:"Fotografia",editor:"Editor",
         all:"Tot",commercial:"Publicitat",fiction:"Ficció",doc:"Documental",
         title:"Títol del projecte",series:"Títol de la sèrie",client:"Client",prod:"Productora",personal:"Treball personal",
         media:"Vídeo o imatge",frame:"Fotograma",back:"Tornar al treball",
-        lClient:"Client",lYear:"Any",lRole:"Rol",lType:"Tipus",
+        lClient:"Client",lYear:"Any",lDate:"Data",lRole:"Rol",lType:"Tipus",
         rFilm:"Director",rEditor:"Editor",rPhoto:"Fotògraf",
         desc:"Text provisional: aquí anirà una breu descripció del projecte.",
         pause:"Pausar la presentació",play:"Reproduir la presentació",
-        prev:"Anterior",next:"Següent",screener:"Demana un screener",watchIG:"Mira-ho a Instagram",cFilm:"Filmmaker",pic:"Foto",vimeo:"Previsualització de Vimeo",festivals:"Seleccions en festivals",fest:"Nom del festival, selecció oficial",person:"Nom",prodName:"Nom de la productora",tvseries:"Sèrie de TV",short:"Curtmetratge",feature:"Llargmetratge",personalP:"Projecte personal",upcoming:"Properament",
+        prev:"Anterior",next:"Següent",screener:"Demana un screener",print:"Demana una còpia",allPh:"Totes les fotos",all2:"Totes",m_analog:"Analògic",m_digital:"Digital",m_mixed:"Analògic i digital",watchIG:"Mira-ho a Instagram",cFilm:"Filmmaker",pic:"Foto",vimeo:"Previsualització de Vimeo",festivals:"Seleccions en festivals",fest:"Nom del festival, selecció oficial",person:"Nom",prodName:"Nom de la productora",tvseries:"Sèrie de TV",short:"Curtmetratge",feature:"Llargmetratge",personalP:"Projecte personal",upcoming:"Properament",
         cProd:"Productora",cDir:"Dirigida per",cEdit:"Muntatge",cProdBy:"Produïda per",cStar:"Protagonitzada per",cDop:"Direcció de fotografia",
         bio1:"Director de cinema i muntador a temps parcial que treballa en publicitat, ficció i documental. Mogut per imatges curioses i potents i per una narrativa sòlida, creo històries tant per a marques com per a mons de ficció. Entre els clients i col·laboradors hi ha LaManso, Pepsi i Jägermeister (via Gallery Studios), així com actors com Pol López, Albert Pla, Iván Morales, Albert Salazar i Anna Ycobalzeta."}
   };
@@ -217,11 +234,15 @@ main{ padding:24px 32px 100px; }
     ["editor-5","editor","commercial","Gallery","client","","Pepsi X LaManso","commercial"],
     ["editor-6","editor","commercial","Gallery","client","","Jägermeister Merch 2027","commercial"],
     ["photography-1","photography","","Joana March Malagrida","client","July 2025","De l’amor i de la mar",""],
-    ["photography-2","photography","","Personal project","client","November 2025","Tros (Behind scenes)",""],
+    ["photography-2","photography","","Personal project","client","November, 2025","Tros (Behind scenes)",""],
     ["photography-3","photography","","Personal project","client","Summer, 2023","Italy, 2023",""],
-    ["photography-4","photography","","Personal project","client","September, 2024","Seoul, 2024",""],
-    ["photography-5","photography","","Personal project","client","August, 2024","Howth, 2024",""],
-    ["photography-6","photography","","Personal project","client","2020 - 2026","Analog recap",""]
+    ["photography-4","photography","","Personal project","client","Summer, 2024","Seoul, 2024",""],
+    ["photography-5","photography","","Personal project","client","Summer, 2024","Howth, 2024",""],
+    ["photography-6","photography","","Personal project","client","2020\u20132026","Analog recap",""],
+    ["photography-7","photography","","Personal project","client","February, 2023","Prague, 2023",""],
+    ["photography-8","photography","","Personal project","client","July, 2025","Sicily, 2025",""],
+    ["photography-9","photography","","Personal project","client","May, 2023","Yesa, 2023",""],
+    ["photography-10","photography","","Personal project","client","October, 2026","Lanzarote, 2026",""]
   ];
   function byId(id){ var r = null; DATA.forEach(function(x){ if(x[0]===id) r = x; }); return r; }
   function who(it){ var w = it[3]; return w==="Personal work" ? t("personal") : w==="Personal project" ? t("personalP") : w; }
@@ -229,7 +250,7 @@ main{ padding:24px 32px 100px; }
   var VIMEO = {"film-8":"1224850134","film-9":"1166362894","film-10":"1171072702"}; // example: VIMEO["film-1"] = "123456789" (the Vimeo video number)
 
   /* Real content. Images: img/<slug>/00.jpg is the cover (same ratio for all), 01.jpg, 02.jpg... keep the project's own ratio. */
-  var HOME_IMGS = ["img/home/00.jpg","img/home/01.jpg","img/home/02.jpg","img/home/03.jpg","img/home/04.jpg","img/home/05.jpg","img/home/06.jpg","img/home/07.jpg","img/home/08.jpg","img/home/09.jpg","img/home/10.jpg","img/home/11.jpg","img/home/12.jpg","img/home/13.jpg","img/home/14.jpg","img/home/15.jpg","img/home/16.jpg","img/home/17.jpg","img/home/18.jpg"];
+  var HOME_IMGS = ["img/home/00.jpg","img/home/01.jpg","img/home/02.jpg","img/home/03.jpg","img/home/19.jpg","img/home/04.jpg","img/home/05.jpg","img/home/06.jpg","img/home/07.jpg","img/home/21.jpg","img/home/08.jpg","img/home/09.jpg","img/home/10.jpg","img/home/11.jpg","img/home/20.jpg","img/home/12.jpg","img/home/13.jpg","img/home/14.jpg","img/home/15.jpg","img/home/22.jpg","img/home/16.jpg","img/home/17.jpg","img/home/18.jpg"];
   var DETAIL = {
     "film-1": {
       slug:"el-principi-d-arquimedes", frames:10, ratio:1792/1080,
@@ -439,10 +460,27 @@ main{ padding:24px 32px 100px; }
       festivals:["upcoming"]
     }
   };
+  /* medium: "analog", "digital" or "mixed" (shown under the title) */
+  DETAIL["photography-3"] = { slug:"italy", frames:6, ratio:3/2, medium:"digital" };
+  DETAIL["photography-4"] = { slug:"seoul", frames:17, ratio:3/2, medium:"mixed" };
+  DETAIL["photography-5"] = { slug:"howth", frames:8, ratio:3/2, medium:"digital" };
+  DETAIL["photography-6"] = { slug:"analog-recap", frames:12, ratio:3/2, medium:"analog" };
+  DETAIL["photography-7"] = { slug:"prague", frames:7, ratio:3/2, medium:"analog" };
+  DETAIL["photography-8"] = { slug:"sicily", frames:10, ratio:3/2, medium:"analog" };
+  DETAIL["photography-9"] = { slug:"yesa", frames:6, ratio:3/2, medium:"mixed" };
+  DETAIL["photography-2"] = { slug:"tros-bts", frames:25, ratio:3/2, medium:"analog" };
+  DETAIL["photography-1"] = { slug:"de-l-amor", frames:25, ratio:3/2, medium:"mixed",
+    credits:[["Brand","Joana March Malagrida"],["Photographer","Carlos R. Haro"],["Producer","H\u00e9l\u00e8ne Clavel"],["PAs","Noa Gonzalez, Bruno Lozano"],["Art","Ariadna Planchart"],["First Assistant Director","Mar Cortacans"],["MUAH","Cl\u00e0udia Lort"]] };
+  DETAIL["photography-10"] = { slug:"lanzarote", frames:17, ratio:3/2, medium:"analog" };
+  /* Photography series go live by adding a DETAIL entry once their photos are in img/<slug>/ (00.jpg = 4:5 cover, 01.jpg... = photos):
+     "photography-1": { slug:"photo-de-l-amor", frames:12, ratio:3/2 }   (de l'amor i de la mar, client shown)
+     "photography-2": { slug:"photo-tros-bts", ... }   "photography-3": { slug:"photo-italy", ... }
+     "photography-4": { slug:"photo-seoul", ... }      "photography-5": { slug:"photo-howth", ... }
+     "photography-6": { slug:"photo-analog-recap", ... } */
   /* Only projects with real content are listed (those with a DETAIL entry). Empty sections hide their menu button. */
   DATA = DATA.filter(function(r){ return !!DETAIL[r[0]]; });
   /* Display order of the listed projects (ids not listed keep their original order after these) */
-  var ORDER = ["film-2","film-1","film-3","film-6","film-8","film-9","film-4","film-10","film-5","film-7","editor-4","editor-1","editor-2","editor-3","editor-6","editor-5"];
+  var ORDER = ["film-2","film-1","film-3","film-6","film-8","film-9","film-4","film-10","film-5","film-7","editor-4","editor-1","editor-2","editor-3","editor-6","editor-5","photography-10","photography-2","photography-1","photography-8","photography-4","photography-5","photography-3","photography-7","photography-9","photography-6"];
   DATA = DATA.map(function(r,i){ var k = ORDER.indexOf(r[0]); return [k<0 ? 1000+i : k, r]; })
     .sort(function(a,b){ return a[0]-b[0]; }).map(function(x){ return x[1]; });
   document.querySelectorAll(".sub button").forEach(function(b){
@@ -482,19 +520,34 @@ main{ padding:24px 32px 100px; }
   stage.onclick = toggle;
   stage.onkeydown = function(e){ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); toggle(); } };
 
-  /* project carousel: stills for film and editor advance every second and pause under the cursor; photos for photography are manual */
+  /* project carousel: stills and photos advance every 2 seconds and pause under the cursor (same for film, editor and photography) */
+  var printTitle = null;
   var pst = $("pstage"), pcur = 0, pn = 10, pTimer = null, pAuto = false, pHover = false;
   function pstop(){ if(pTimer){ clearInterval(pTimer); pTimer = null; } }
   function pplay(){
     pstop();
     if(!pAuto || pHover || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if(galOn) return;
     pTimer = setInterval(function(){ pshow(pcur+1); }, 2000);
+  }
+  /* photography: the All button opens a contact sheet of small thumbnails over the carousel */
+  var galOn = false;
+  function setGal(on){
+    var g = $("pgal"); if(!g) on = false;
+    galOn = on; if(g) g.hidden = !on;
+    pst.classList.toggle("galmode", on);
+    $("pall").setAttribute("aria-pressed", on ? "true" : "false");
+    pshow(pcur);
+    if(on) pstop(); else pplay();
   }
   function pmanual(i){ pshow(i); pplay(); }
   function pshow(i){
     pcur = (i+pn)%pn;
-    for(var k=0;k<pst.children.length;k++) pst.children[k].classList.toggle("on", k===pcur);
-    $("pcount").textContent = (pcur+1)+" / "+pn;
+    var sl_ = pst.querySelectorAll(".slide");
+    for(var k=0;k<sl_.length;k++) sl_[k].classList.toggle("on", k===pcur);
+    $("pcount").textContent = galOn ? t("allPh") : (pcur+1)+" / "+pn;
+    $("slink").style.visibility = (printTitle && galOn) ? "hidden" : "";
+    if(printTitle && !galOn) $("slink").href = "mailto:ruizharocarlos@gmail.com?subject=" + encodeURIComponent("Print request: " + printTitle + ", photo " + (pcur+1));
   }
   function buildP(photo, id){
     var hasV = !photo && !!VIMEO[id];
@@ -505,8 +558,8 @@ main{ padding:24px 32px 100px; }
     }
     var dd = DETAIL[id];
     pst.hidden = hasV; $("pbar").hidden = hasV || (!!dd && dd.frames<=1);
-    pst.innerHTML = ""; pst.className = "pstage" + (photo && !dd ? " port" : "");
-    $("pbar").className = "pbar" + (photo && !dd ? " port" : "");
+    pst.innerHTML = ""; pst.className = "pstage" + (photo ? " photo" : "");
+    $("pbar").className = "pbar";
     pst.style.aspectRatio = ""; pst.style.width = ""; $("pbar").style.width = "";
     pn = dd ? dd.frames : 10;
     if(dd){
@@ -519,11 +572,31 @@ main{ padding:24px 32px 100px; }
       else d.textContent = t(photo ? "pic" : "frame")+" "+(i+1);
       pst.appendChild(d);
     }
+    /* photography: contact sheet behind the All button; a thumbnail opens its photo */
+    var hasGal = photo && !!dd && pn>1;
+    $("pall").hidden = !hasGal; galOn = false; $("pall").setAttribute("aria-pressed","false");
+    if(hasGal){
+      var g = document.createElement("div"); g.className = "gal"; g.id = "pgal"; g.hidden = true;
+      for(var j=0;j<pn;j++){
+        var ti = document.createElement("img"); ti.src = "img/"+dd.slug+"/"+pad(j+1)+".jpg"; ti.alt = byId(id)[6]+" \u2014 "+(j+1);
+        ti.loading = "lazy"; ti.decoding = "async"; ti.dataset.i = j;
+        ti.onclick = function(e){ e.stopPropagation(); pcur = +this.dataset.i; setGal(false); };
+        g.appendChild(ti);
+      }
+      g.onclick = function(e){ e.stopPropagation(); };
+      pst.appendChild(g);
+    }
     pshow(0);
-    pAuto = !photo && !hasV; pHover = false; pplay();
+    pAuto = !hasV; pHover = false; pplay();
     var sl = $("slink");
-    sl.hidden = photo || hasV;
-    if(INSTA[id]){
+    sl.hidden = hasV;
+    printTitle = null;
+    if(photo){
+      /* photography: ask for a print of the photo on screen */
+      sl.setAttribute("data-t","print"); sl.textContent = t("print");
+      sl.removeAttribute("target"); sl.removeAttribute("rel");
+      printTitle = byId(id)[6]; pshow(pcur);
+    } else if(INSTA[id]){
       sl.setAttribute("data-t","watchIG"); sl.textContent = t("watchIG");
       sl.href = INSTA[id]; sl.target = "_blank"; sl.rel = "noopener";
     } else {
@@ -533,15 +606,16 @@ main{ padding:24px 32px 100px; }
     }
   }
   pst.onclick = function(){ pmanual(pcur+1); };
-  $("pnext").onclick = function(){ pmanual(pcur+1); };
-  $("pprev").onclick = function(){ pmanual(pcur-1); };
+  $("pnext").onclick = function(){ if(galOn){ pcur = 0; setGal(false); } else pmanual(pcur+1); };
+  $("pprev").onclick = function(){ if(galOn){ pcur = pn-1; setGal(false); } else pmanual(pcur-1); };
+  $("pall").onclick = function(){ setGal(!galOn); };
   [pst, $("pbar")].forEach(function(el){
     el.addEventListener("mouseenter", function(){ pHover = true; pstop(); });
     el.addEventListener("mouseleave", function(){ pHover = false; pplay(); });
   });
   document.addEventListener("keydown", function(e){
     if(view!=="detail" || pst.hidden) return;
-    if(e.key==="ArrowRight") pmanual(pcur+1); else if(e.key==="ArrowLeft") pmanual(pcur-1);
+    if(e.key==="ArrowRight") $("pnext").onclick(); else if(e.key==="ArrowLeft") $("pprev").onclick();
   });
 
   /* projects list */
@@ -566,7 +640,7 @@ main{ padding:24px 32px 100px; }
         var th = a.querySelector(".thumb"); th.insertBefore(im, th.firstChild); a.querySelector(".ph").remove();
       } else a.querySelector(".ph").textContent = t("media");
       a.querySelector("h3").textContent = it[6];
-      a.querySelector("p").textContent = who(it) + " / " + (it[1]==="photography" ? it[5] : t(it[7]));
+      a.querySelector("p").textContent = it[1]==="photography" ? who(it) : who(it) + " / " + t(it[7]);
       grid.appendChild(a);
     });
   }
@@ -579,11 +653,13 @@ main{ padding:24px 32px 100px; }
     buildP(photo, id);
     $("d-title").textContent = it[6];
     var c = DETAIL[id];
-    $("d-desc").textContent = c ? c.desc[lang] : t("desc");
+    $("d-desc").textContent = (c && c.desc) ? c.desc[lang] : (photo ? "" : t("desc"));
+    $("d-desc").hidden = photo && !(c && c.desc);
     var role = it[1]==="film" ? "rFilm" : it[1]==="editor" ? "rEditor" : "rPhoto";
     var rows;
     if(photo){
-      rows = [["lClient", who(it)],["lYear", it[5]],["lRole", t(role)]];
+      /* photography: only the date, plus the client when the series was a commission */
+      rows = c && c.credits ? c.credits : [];
     } else {
       if(c){
         rows = [c.client ? ["lClient", c.client] : [""],["cDir", L(c.dir)],["cFilm", L(c.filmmaker)],["cEdit", L(c.editedBy)],["cProdBy", L(c.producedBy)],["cStar", L(c.starring)],["cDop", L(c.dop)],["lType", t(it[7])],["lYear", c.year]]
@@ -593,7 +669,7 @@ main{ padding:24px 32px 100px; }
       }
     }
     var fest = $("d-fest"), fl = $("d-fest-list"); fl.innerHTML = "";
-    fest.hidden = !(it[2]==="fiction" || (c && (c.festivals || c.status)));
+    fest.hidden = photo || !(it[2]==="fiction" || (c && (c.festivals || c.status)));
     fest.querySelector("h2").textContent = (c && c.status) ? c.status : t("festivals");
     if(c && c.status){
       /* project still in progress: show the status line instead of festival selections */
@@ -604,10 +680,17 @@ main{ padding:24px 32px 100px; }
     }
     var dl = $("d-meta"); dl.innerHTML = "";
     rows.forEach(function(r){
-      var dt = document.createElement("dt"); dt.textContent = t(r[0]);
+      var dt = document.createElement("dt"); dt.textContent = T[lang][r[0]] || r[0];
       var dd = document.createElement("dd"); dd.textContent = r[1];
       dl.appendChild(dt); dl.appendChild(dd);
     });
+    $("v-detail").classList.toggle("photo", photo);
+    $("v-detail").classList.toggle("cred", photo && !!(c && c.credits));
+    if(photo){
+      var md = c && c.medium ? t("m_"+c.medium) : "";
+      $("d-desc").textContent = [md, it[5], it[3]!=="Personal project" && !(c && c.credits) ? it[3] : ""].filter(Boolean).join("\n");
+    }
+    $("d-desc").hidden = false;
     $("back").href = "#projects-"+it[1];
     return true;
   }
